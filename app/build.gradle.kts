@@ -18,21 +18,20 @@ android {
         versionName = "0.1." + (System.getenv("GITHUB_RUN_NUMBER") ?: "0")
     }
 
-    // The release key lives in GitHub secrets (never in the code), so only this repository's
-    // builds can update the app on your phone. Builds without it use the normal debug key.
-    val keyFile = System.getenv("SIGNING_KEYSTORE")?.let { file(it) }?.takeIf { it.exists() }
+    // Fixed key kept in the repo so every build can update the installed app
+    // without uninstalling it (your data survives updates).
     signingConfigs {
-        if (keyFile != null) create("shared") {
-            storeFile = keyFile
-            storePassword = System.getenv("SIGNING_PASSWORD")
+        create("shared") {
+            storeFile = rootProject.file("keystore/app.keystore")
+            storePassword = "OXzUPQY21zkuzwDtH5UtQeI_"
             keyAlias = "moneytracker"
-            keyPassword = System.getenv("SIGNING_PASSWORD")
+            keyPassword = "OXzUPQY21zkuzwDtH5UtQeI_"
         }
     }
 
     buildTypes {
         debug {
-            if (keyFile != null) signingConfig = signingConfigs.getByName("shared")
+            signingConfig = signingConfigs.getByName("shared")
         }
     }
 

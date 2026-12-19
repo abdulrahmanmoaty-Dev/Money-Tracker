@@ -25,15 +25,7 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Get signing key
-        env:
-          KEY_B64: ${{ secrets.SIGNING_KEYSTORE_B64 }}
-        run: |
-          if [ -n "$KEY_B64" ]; then echo "$KEY_B64" | base64 -d > "$RUNNER_TEMP/app.keystore"; echo "SIGNING_KEYSTORE=$RUNNER_TEMP/app.keystore" >> "$GITHUB_ENV"; fi
-
       - name: Build APK
-        env:
-          SIGNING_PASSWORD: ${{ secrets.SIGNING_PASSWORD }}
         run: |
           chmod +x gradlew
           # Tests download a test phone image the first time; retry once if the download hiccups.
