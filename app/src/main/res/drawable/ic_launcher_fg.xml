@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Simple wallet shape -->
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M34,40h40a4,4 0 0 1 4,4v24a4,4 0 0 1 -4,4h-40a4,4 0 0 1 -4,-4v-24a4,4 0 0 1 4,-4z" />
+    <path android:fillColor="#1B5E20"
+        android:pathData="M62,52h16v8h-16a4,4 0 0 1 0,-8z" />
+</vector>

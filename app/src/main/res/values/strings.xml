@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">Money Tracker</string>
+    <string name="widget_desc">Spent today and a mic to add spending</string>
+</resources>
